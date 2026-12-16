@@ -1,0 +1,13 @@
+title = "production-ml-platform gitleaks configuration"
+
+[extend]
+useDefault = true
+
+# The README sentence listing the monitoring stack contains the literal string
+# "Prometheus/Grafana", which clears the entropy threshold of the generic-api-key
+# rule. Exempt that exact string only; any other secret in the docs is still
+# reported.
+[[allowlists]]
+description = "Monitoring stack name in README prose, not a credential"
+regexTarget = "match"
+regexes = ['''Prometheus/Grafana''']
