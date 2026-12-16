@@ -3,6 +3,7 @@ on:
   push:
   pull_request:
   schedule: [{cron: "17 3 * * 1"}]
+  workflow_dispatch: {}
 permissions: {contents: read, security-events: write}
 jobs:
   scan:
@@ -15,7 +16,9 @@ jobs:
       - run: pip install -e . pip-audit
       - run: pip-audit
       - uses: gitleaks/gitleaks-action@v2
-        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: security/gitleaks/.gitleaks.toml
       # trivy-action v0.36.0, pinned to the resolved commit for supply-chain integrity.
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with: {scan-type: fs, scan-ref: ., severity: HIGH,CRITICAL, exit-code: "1"}
